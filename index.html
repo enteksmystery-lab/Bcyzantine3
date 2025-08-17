@@ -1,0 +1,386 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Byzantine Empire: Eastern Romana</title>
+  <style>
+  /* General Styles */
+  body {
+  font-family: 'Georgia', serif;
+  margin: 0;
+  padding: 0;
+  background-color: #ffffe0; /* Light Yellow */
+  color: #333;
+  line-height: 1.6;
+  /* Subtle gold lines - URL removed due to error */
+  }
+  a {
+  color: #800080; /* Purple */
+  text-decoration: none;
+  }
+  a:hover {
+  text-decoration: underline;
+  }
+  /* Header */
+  header {
+  background-color: #800080; /* Purple */
+  color: #fff;
+  padding: 1em 0;
+  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5em 2em;
+  border-bottom: 5px solid #ffd700; /* Gold */
+  }
+  /* Logo */
+  .logo a {
+  display: flex;
+  align-items: center;
+  color: #fff;
+  text-decoration: none;
+  }
+  .logo img {
+  margin-right: 10px;
+  }
+  .logo span {
+  font-size: 1.2em;
+  font-weight: bold;
+  }
+  nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.5em 1em;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+  font-weight: bold;
+  }
+  nav a:hover {
+  background-color: #9370db; /* MediumPurple */
+  }
+  /* Main Content */
+  main {
+  padding: 20px;
+  text-align: center;
+  }
+  section {
+  margin-bottom: 20px;
+  background-color: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border: 2px solid #eee;
+  text-align: left; /* Align text to the left */
+  }
+  section img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  }
+  /* Emperors, Culture, Military, Religion */
+  .emperor {
+  margin-bottom: 20px;
+  display: flex; /* Use flexbox to align image and content */
+  align-items: flex-start; /* Align items to the top */
+  text-align: left; /* Ensure text is left-aligned */
+  }
+  .emperor img {
+  margin-right: 15px; /* Space between image and text */
+  flex-shrink: 0; /* Prevent image from shrinking */
+  }
+  .emperor-info {
+  flex-grow: 1; /* Allow text to take up remaining space */
+  }
+  .emperor-bio {
+  font-style: italic; /* Make biographies italic */
+  }
+  /* Gallery */
+  #gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  }
+  .gallery-item img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 5px;
+  transition: transform 0.3s;
+  }
+  .gallery-item img:hover {
+  transform: scale(1.1);
+  }
+  /* Additional Feature Styles */
+  .feature-list {
+  list-style-type: square;
+  padding-left: 20px;
+  }
+  /* Timeline Styles */
+  #timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 50px auto;
+  }
+  #timeline::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  background-color: purple;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  margin-left: -3px;
+  }
+  .timeline-container {
+  padding: 10px 40px;
+  position: relative;
+  background-color: inherit;
+  width: 50%;
+  box-sizing: border-box; /* Ensure padding doesn't affect width */
+  }
+  .timeline-container::after {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  right: -17px;
+  background-color: white;
+  border: 4px solid purple;
+  top: 15px;
+  border-radius: 50%;
+  z-index: 1;
+  }
+  .left-container {
+  left: 0;
+  }
+  .right-container {
+  left: 50%;
+  }
+  .right-container::after {
+  left: -16px;
+  }
+  .timeline-content {
+  background-color: white;
+  border: 1px solid purple;
+  border-radius: 5px;
+  padding: 15px; /* Reduced padding */
+  font-size: 0.9em; /* Slightly smaller font size */
+  word-wrap: break-word; /* Ensure text breaks to fit */
+  }
+  /* Footer */
+  footer {
+  text-align: center;
+  padding: 1em 0;
+  background-color: #800080; /* Purple */
+  color: #fff;
+  border-top: 5px solid #ffd700; /* Gold */
+  }
+  /* Responsive Design */
+  @media (max-width: 768px) {
+  header {
+  flex-direction: column;
+  }
+  nav {
+  margin-top: 1em;
+  }
+  nav a {
+  display: block;
+  margin: 0.5em 0;
+  }
+  .gallery-item img {
+  width: 100%;
+  height: auto;
+  }
+  #timeline::after {
+  left: 31px;
+  }
+  .timeline-container {
+  width: 100%;
+  padding-left: 70px;
+  padding-right: 25px;
+  }
+  .timeline-container::after {
+  left: 15px;
+  }
+  .right-container {
+  left: 0%;
+  }
+  }
+  </style>
+  <script>
+  function featureUnderDevelopment() {
+  alert('This feature is currently under development. Please check back later!');
+  }
+  </script>
+ </head>
+ <body>
+  <header>
+  <!--Logo-->
+  <div class="logo">
+  <a href="#">
+  <!-- Replaced Logo Image with Text -->
+  <span>Byzantine Empire</span>
+  </a>
+  </div>
+  <nav>
+  <a href="#home">Home</a>
+  <a href="#emperors">Emperors</a>
+  <a href="#culture">Culture</a>
+  <a href="#military">Military</a>
+  <a href="#religion">Religion</a>
+  <a href="#features">Features</a>
+  <a href="#gallery">Gallery</a>
+  </nav>
+  </header>
+  <main>
+  <section id="home">
+  <h2>Welcome to the Byzantine Empire</h2>
+  <!-- Replaced Home Image with Fact -->
+  <p>The Byzantine Empire, also referred to as the Eastern Roman Empire, was centered in Constantinople and lasted from 395 AD to 1453 AD.</p>
+  <p>Explore the rich history and enduring legacy of the Byzantine Empire, a continuation of the Roman Empire in the East. Discover its emperors, culture, military innovations, and religious significance.</p>
+  </section>
+  <section id="emperors">
+  <h2>Emperors of Byzantium</h2>
+  <div class="emperor">
+  <!-- Replaced Justinian I Image with Fact -->
+  <p>Justinian I codified Roman law, sponsored the construction of the Hagia Sophia, and reconquered large parts of the former Western Roman Empire.</p>
+  <div class="emperor-info">
+  <h3>Justinian I (527-565 AD)</h3>
+  <div class="emperor-bio">
+  <p><em>Justinian I, also known as Justinian the Great, sought to revive the Roman Empire's glory. His reign is celebrated for the codification of Roman law in the Corpus Juris Civilis and ambitious construction projects like the Hagia Sophia.</em></p>
+  </div>
+  </div>
+  </div>
+  <div class="emperor">
+  <!-- Replaced Basil II Image with Fact -->
+  <p>Basil II, known as the "Bulgar Slayer," expanded the empire's borders through military campaigns, particularly against the Bulgarian Empire.</p>
+  <div class="emperor-info">
+  <h3>Basil II (976-1025 AD)</h3>
+  <div class="emperor-bio">
+  <p><em>Basil II, known as the Bulgar Slayer, was renowned for his military prowess and strategic brilliance. His reign marked a period of significant expansion for the Byzantine Empire, particularly through his campaigns against Bulgaria.</em></p>
+  </div>
+  </div>
+  </div>
+  <div class="emperor">
+  <!-- Replaced John VIII Palaiologos Image with Fact -->
+  <p>John VIII Palaiologos sought aid from Western Europe against the Ottoman Turks and participated in the Council of Florence to negotiate a union between the Eastern and Western Churches.</p>
+  <div class="emperor-info">
+  <h3>John VIII Palaiologos (1425-1448)</h3>
+  <div class="emperor-bio">
+  <p><em>John VIII Palaiologos faced the daunting challenge of defending a shrinking empire. He sought Western aid against the Ottoman Turks and engaged in negotiations for church union with the Roman Catholic Church at the Council of Florence.</em></p>
+  </div>
+  </div>
+  </div>
+  <div class="emperor">
+  <!-- Replaced Constantine XI Palaiologos Image with Fact -->
+  <p>Constantine XI Palaiologos was the last Byzantine Emperor, who died defending Constantinople against the Ottoman Turks in 1453.</p>
+  <div class="emperor-info">
+  <h3>Constantine XI Palaiologos (1449-1453)</h3>
+  <div class="emperor-bio">
+  <p><em>Constantine XI Palaiologos, the last Byzantine Emperor, valiantly defended Constantinople against the Ottoman forces. He died in battle, marking the end of the Byzantine Empire and a pivotal moment in world history.</em></p>
+  </div>
+  </div>
+  </div>
+  </section>
+  <section id="culture">
+  <h2>Byzantine Culture</h2>
+  <!-- Replaced Hagia Sophia Image with Fact -->
+  <p>The Hagia Sophia, originally a cathedral, then a mosque, and now a museum, is a prime example of Byzantine architecture and engineering.</p>
+  <p>Byzantine culture was a unique blend of Greek, Roman, and Christian influences. Art, architecture, literature, and philosophy flourished, leaving a lasting impact on the world.</p>
+  <!-- Replaced Byzantine Mosaics Image with Fact -->
+  <p>Byzantine mosaics often depicted religious figures and imperial portraits, using small, colorful tiles to create intricate designs.</p>
+  <p>Mosaics, icons, and illuminated manuscripts are iconic examples of Byzantine artistic achievements.</p>
+  </section>
+  <section id="military">
+  <h2>Byzantine Military</h2>
+  <!-- Replaced Byzantine Army Image with Fact -->
+  <p>The Byzantine army utilized a complex system of logistics, fortifications, and diverse troop types, including heavily armored cataphracts and skilled archers.</p>
+  <p>The Byzantine military was one of the most advanced and effective fighting forces of its time. They were known for their skilled soldiers, innovative tactics, and formidable defenses.</p>
+  <!-- Replaced Siege Warfare Image with Fact -->
+  <p>The Byzantines were masters of siege warfare, both in defending their well-fortified cities and in laying siege to enemy strongholds, often using advanced siege engines and tactics.</p>
+  <p>Siege warfare played a crucial role in Byzantine military strategy, with the empire both defending its cities and laying siege to enemy strongholds.</p>
+  </section>
+  <section id="religion">
+  <h2>Religion in the Byzantine Empire</h2>
+  <!-- Replaced Byzantine Icons Image with Fact -->
+  <p>Icons played a central role in Byzantine religious life, believed to possess divine power and serving as a medium for communicating with the divine.</p>
+  <p>Eastern Orthodox Christianity was central to Byzantine life and culture. The emperor was considered the protector of the Church, and religious art and architecture were integral to the empire's identity.</p>
+  <!-- Replaced Byzantine Monasteries Image with Fact -->
+  <p>Byzantine monasteries, such as those on Mount Athos, were centers of learning, art, and spirituality, preserving classical and Christian texts and traditions.</p>
+  <p>Monasteries served as centers of learning, spirituality, and artistic production.</p>
+  </section>
+  <section id="features">
+  <h2>Additional Features</h2>
+  <ul class="feature-list">
+  <li><a href="#timeline-section">Interactive Timeline</a></li>
+  <li><a href="#map-section">Map of the Empire</a></li>
+  <li><a href="#glossary-section">Glossary of Terms</a></li>
+  <li><a href="#image-galleries-section">Image Galleries</a></li>
+  </ul>
+  </section>
+  <section id="timeline-section">
+  <h2>Interactive Timeline</h2>
+  <div id="timeline">
+  <div class="timeline-container left-container">
+  <div class="timeline-content">
+  <h2>4th Century</h2>
+  <p>Constantinople founded.</p>
+  </div>
+  </div>
+  <div class="timeline-container right-container">
+  <div class="timeline-content">
+  <h2>6th Century</h2>
+  <p>Justinian I, law codification.</p>
+  </div>
+  </div>
+  <div class="timeline-container left-container">
+  <div class="timeline-content">
+  <h2>11th Century</h2>
+  <p>Great Schism.</p>
+  </div>
+  </div>
+  <div class="timeline-container right-container">
+  <div class="timeline-content">
+  <h2>15th Century</h2>
+  <p>Fall of Constantinople.</p>
+  </div>
+  </div>
+  </div>
+  </section>
+  <section id="map-section">
+  <h2>Map of the Empire</h2>
+  <!-- Replaced Map Image with Description -->
+  <p>The Byzantine Empire's territory varied greatly over time, at its height including much of the Eastern Mediterranean, North Africa, and parts of Southern Europe.</p>
+  <p>Interactive map showing the expansion and contraction of the Byzantine Empire over time (Interactive elements to be added).</p>
+  </section>
+  <section id="glossary-section">
+  <h2>Glossary of Terms</h2>
+  <ul>
+  <li><strong>Basilike:</strong> Byzantine law code</li>
+  <li><strong>Exarch:</strong> Governor of a remote province</li>
+  <li><strong>Pronoia:</strong> Land grant in return for military service</li>
+  </ul>
+  <p>A glossary of common Byzantine terms and concepts.</p>
+  </section>
+  <section id="image-galleries">
+  <h2>Image Galleries</h2>
+  <div id="gallery">
+  <div class="gallery-item">
+  <!-- Replaced Byzantine Image 1 with Fact -->
+  <p>Byzantine emperors were often depicted in elaborate ceremonial garb, emphasizing their divine authority and power.</p>
+  </div>
+  <div class="gallery-item">
+  <!-- Replaced Byzantine Image 2 with Fact -->
+  <p>Byzantine society was highly stratified, with a complex hierarchy of officials, nobles, and clergy.</p>
+  </div>
+  </div>
+  </section>
+  </main>
+  <footer>
+  <p>&copy; 2025 Byzantine Empire: Eastern Romana</p>
+  </footer>
+ </body>
+ </html>
